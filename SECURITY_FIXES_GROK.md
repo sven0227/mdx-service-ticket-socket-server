@@ -2,6 +2,10 @@
 
 Branch `mdx-grok-bot-ai`, based on `master` at `54d7b33`. This repository was not given a pull request, and `master` was not changed.
 
+## AUD-069 — `ws` / `engine.io` DoS (2026-12-07)
+
+`package.json` now depends on `socket.io` `^4.8.4` and pins npm `overrides` so installs resolve `engine.io` `>=6.6.13` and `ws` `>=8.23.0` (CVE-2026-140009 / GHSA-37g9-w4hg-h9qr). A `package-lock.json` was added so deploys do not float onto vulnerable `engine.io` 6.6.4.
+
 ## AUD-006 — unauthenticated emit, staff-room impersonation, open CORS
 
 `POST /emit` previously accepted any caller and relayed any event name into any Socket.IO room. `join-service-tickets-room` trusted `email`, `name`, and `userId` from the client and broadcast those values, including email addresses, to the staff room. CORS defaulted to every origin, allowed all origins whenever `NODE_ENV` was unset, and sent `Access-Control-Allow-Credentials: true` while reflecting the request origin.
